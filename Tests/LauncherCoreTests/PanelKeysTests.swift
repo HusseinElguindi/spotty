@@ -56,4 +56,12 @@ final class PanelKeysTests: XCTestCase {
         XCTAssertEqual(key(35, control: true, "p", empty: false), .moveUp)
         XCTAssertEqual(key(45, "n", empty: false), .pass, "plain n is typed")
     }
+
+    func testCommandCommaAndQ() {
+        XCTAssertEqual(key(43, command: true, ",", empty: true), .settings)
+        XCTAssertEqual(key(12, command: true, "q", empty: false), .quit)
+        XCTAssertEqual(key(12, command: true, "Q", empty: true), .quit, "Caps Lock")
+        XCTAssertEqual(key(12, "q", empty: true), .pass, "plain q types")
+        XCTAssertEqual(key(12, control: true, "q", empty: true), .pass)
+    }
 }

@@ -82,9 +82,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .activate(let reveal): model.activateSelection(reveal: reveal)
         case .copy: return model.copyResult()
         case .openRecent(let n): return model.openRecent(n)
+        case .settings:
+            panel?.hide()
+            showSettings()
+        case .quit: NSApp.terminate(nil)
         case .pass: return false
         }
         return true
+    }
+
+    /// Opening Spotty again (Finder, Spotlight, Spotty itself) while it runs opens Settings, the way
+    /// back to it with the menu bar icon off.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        panel?.hide()
+        showSettings()
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {

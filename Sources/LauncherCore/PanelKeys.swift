@@ -11,6 +11,8 @@ public enum PanelKey: Equatable, Sendable {
     case copy
     /// ⌘1–⌘5 on an empty field.
     case openRecent(Int)
+    /// ⌘, opens Settings and ⌘Q quits, since the menu bar icon that also offers them can be off.
+    case settings, quit
     /// Not ours: the field gets it.
     case pass
 
@@ -39,6 +41,8 @@ public enum PanelKey: Equatable, Sendable {
         }
         guard commandOnly else { return .pass }
         if key == "c" { return .copy }
+        if key == "," { return .settings }
+        if key == "q" { return .quit }
         if queryIsEmpty, let n = Int(key), (1...5).contains(n) { return .openRecent(n) }
         return .pass
     }

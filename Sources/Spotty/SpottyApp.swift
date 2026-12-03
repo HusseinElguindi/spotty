@@ -3,12 +3,19 @@ import SwiftUI
 @main
 struct SpottyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    /// Settings' "Show in menu bar". Without it, ⌘, and ⌘Q in the panel, or opening Spotty again,
+    /// reach Settings and Quit.
+    @AppStorage(MenuBarIcon.key) private var showsIcon = true
 
     var body: some Scene {
-        MenuBarExtra("Spotty", systemImage: "magnifyingglass") {
+        MenuBarExtra("Spotty", systemImage: "magnifyingglass", isInserted: $showsIcon) {
             MenuContent(delegate: delegate)
         }
     }
+}
+
+enum MenuBarIcon {
+    static let key = "showMenuBarIcon"
 }
 
 private struct MenuContent: View {

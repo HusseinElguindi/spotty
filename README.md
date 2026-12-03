@@ -25,7 +25,8 @@ scripts/bundle.sh       # universal release build -> build/Spotty.app, ad-hoc si
 open build/Spotty.app
 ```
 
-Spotty has no Dock icon. It lives in the menu bar (a magnifying glass) with Open Spotty, Settings… and Quit.
+Spotty has no Dock icon. It shows a magnifying glass in the menu bar with Open Spotty, Settings… and Quit, which
+Settings can turn off. In the panel, ⌘, opens Settings and ⌘Q quits; opening Spotty again while it runs opens Settings too.
 To keep it, drag `build/Spotty.app` to `/Applications` and turn on "Open at login" in Settings.
 
 For development, `swift run Spotty` runs the debug build without a bundle, and `swift test` runs the core tests.
